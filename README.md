@@ -9,7 +9,7 @@ Every deployed file is smaller than 8 MB for anonymous hosting.
 The full video is a 720p/30 fps derivative; approved source media are unchanged.
 
 The Paper link contains the current anonymous eight-page manuscript.
-The complete anonymous project URL appears as plain text at the end of the conclusion.
+The complete anonymous project URL appears as plain text at the end of the introduction.
 The author byline is blank. Paper opens the anonymous service PDF viewer in the same tab.
 Code is marked Coming soon; this deployment contains no code download archive.
 Videos include the full video, RR calf closed-loop response, six
