@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:01.500 --> 00:00:07.450
+C₂ SideRoots: A Reflection-Equivariant Policy for Fault-Tolerant Quadruped Locomotion
+
+00:00:09.020 --> 00:00:12.995
+Quadruped robots operating in remote or hazardous environments
+
+00:00:12.995 --> 00:00:17.145
+may experience joint failures that cannot be repaired promptly.
+
+00:00:17.380 --> 00:00:21.130
+They must adapt autonomously to continue locomotion.
+
+00:00:22.360 --> 00:00:26.435
+We study sudden loss of joint actuation during locomotion.
+
+00:00:26.680 --> 00:00:29.855
+The failed actuator produces no driving torque,
+
+00:00:29.855 --> 00:00:33.405
+while the joint remains mechanically passive and free to move.
+
+00:00:35.220 --> 00:00:38.970
+Learning to compensate for this loss presents two challenges.
+
+00:00:39.460 --> 00:00:44.310
+First, failures at different joints require different compensatory responses
+
+00:00:44.310 --> 00:00:46.285
+from the remaining actuators.
+
+00:00:46.520 --> 00:00:49.508
+A unified policy must accommodate these failures
+
+00:00:49.508 --> 00:00:51.795
+while maintaining commanded motion.
+
+00:00:52.040 --> 00:00:57.715
+Second, possible fault conditions grow combinatorially when multiple joints can fail.
+
+00:00:57.960 --> 00:01:01.448
+This motivates learning efficiently from single-joint failures
+
+00:01:01.448 --> 00:01:04.135
+and transferring to unseen combinations.
+
+00:01:05.380 --> 00:01:11.505
+Body structure and morphological symmetry provide useful priors for fault-tolerant locomotion.
+
+00:01:11.740 --> 00:01:14.315
+Our framework combines C₂ SideRoots
+
+00:01:14.315 --> 00:01:17.390
+with explicit velocity and joint-health estimation
+
+00:01:17.390 --> 00:01:21.278
+and uses these priors to support transfer from single-joint failures
+
+00:01:21.278 --> 00:01:24.040
+to simultaneous multi-joint failures.
+
+00:01:25.300 --> 00:01:30.625
+The policy uses masked attention to introduce morphological inductive biases,
+
+00:01:30.625 --> 00:01:35.375
+restricting information exchange to edges of a body-based communication graph.
+
+00:01:35.620 --> 00:01:38.370
+Starting from one root and twelve joint nodes,
+
+00:01:38.370 --> 00:01:41.082
+we lift the root into two mirrored views.
+
+00:01:41.082 --> 00:01:47.070
+This makes both elements of the sagittal reflection group C₂ = {e, s}
+
+00:01:47.070 --> 00:01:48.858
+available for message passing
+
+00:01:48.858 --> 00:01:51.795
+and represents reflection as a token exchange.
+
+00:01:52.680 --> 00:01:56.755
+Each root communicates with its six same-side joints and the other root,
+
+00:01:56.755 --> 00:01:59.755
+while retaining leg-internal links and self-loops.
+
+00:02:01.640 --> 00:02:06.490
+Together, reflection-compatible encoding, symmetry-preserving masked attention,
+
+00:02:06.490 --> 00:02:09.265
+and readouts yield a reflection-equivariant actor
+
+00:02:09.265 --> 00:02:11.465
+and a reflection-invariant critic.
+
+00:02:11.700 --> 00:02:17.250
+We train in Isaac Lab on healthy locomotion and failures of any one of the twelve joints,
+
+00:02:17.250 --> 00:02:20.300
+using ground-truth velocity and health inputs.
+
+00:02:22.720 --> 00:02:25.582
+For deployment, two independent recurrent networks
+
+00:02:25.582 --> 00:02:31.345
+estimate body linear velocity and joint health from ten-frame proprioceptive histories.
+
+00:02:31.580 --> 00:02:37.730
+These estimators are trained offline on simulated trajectories collected with frozen policies.
+
+00:02:37.960 --> 00:02:44.260
+At deployment, Estimated velocity and detected binary health replace the ground-truth policy inputs,
+
+00:02:44.260 --> 00:02:46.335
+without retraining the controller.
+
+00:02:47.580 --> 00:02:52.992
+We evaluate twelve single-joint failures and twelve unseen same-leg double failures
+
+00:02:52.992 --> 00:02:55.618
+with ground-truth velocity and health inputs,
+
+00:02:55.618 --> 00:02:59.055
+isolating controller performance from estimation errors.
+
+00:03:01.280 --> 00:03:07.780
+Under single-joint failures, C₂ SideRoots reaches 70.94% Success@2m,
+
+00:03:07.780 --> 00:03:11.880
+compared with 69.44% for MLP.
+
+00:03:12.120 --> 00:03:17.745
+It also has the lowest post-fault velocity tracking error among the evaluated policies.
+
+00:03:18.000 --> 00:03:26.988
+Under unseen same-leg double failures, C₂ SideRoots achieves the highest success rate in reaching 2 meters of post-fault forward displacement,
+
+00:03:26.988 --> 00:03:31.200
+at 43.18%, among the evaluated policies.
+
+00:03:31.460 --> 00:03:36.460
+C₂ SideRoots also achieves the lowest post-fault velocity tracking error
+
+00:03:36.460 --> 00:03:40.910
+and the greatest final forward displacement among the evaluated policies.
+
+00:03:41.840 --> 00:03:46.740
+We next replace ground-truth inputs with estimated velocity and detected health,
+
+00:03:46.740 --> 00:03:49.615
+keeping the policy and estimators frozen.
+
+00:03:49.860 --> 00:03:53.835
+The current frontend detects only one failed joint per episode,
+
+00:03:53.835 --> 00:03:57.685
+so closed-loop evaluation is limited to single-joint failures.
+
+00:03:57.920 --> 00:04:02.345
+Correct fault localization exceeds 99% for both policies,
+
+00:04:02.345 --> 00:04:06.058
+with a median detection delay of 0.12 seconds.
+
+00:04:06.058 --> 00:04:13.845
+Velocity-estimation RMSE is approximately 0.029 meters per second for both policies.
+
+00:04:14.080 --> 00:04:17.142
+With the same estimator weights and detection thresholds,
+
+00:04:17.142 --> 00:04:24.055
+C₂ SideRoots retains higher mean Success@2m and final forward displacement than MLP.
+
+00:04:25.300 --> 00:04:30.088
+In this RR calf failure example, three consecutive low-health predictions
+
+00:04:30.088 --> 00:04:35.075
+trigger correct localization 0.08 seconds after injection.
+
+00:04:37.300 --> 00:04:42.950
+We deploy both policies with the estimation frontend on a Unitree Go2 without retraining,
+
+00:04:42.950 --> 00:04:45.050
+running control at 50 hertz.
+
+00:04:45.680 --> 00:04:50.680
+Across three rounds, each policy is tested at all twelve joint-failure locations,
+
+00:04:50.680 --> 00:04:55.630
+giving 36 fault trials per policy and six healthy controls in total.
+
+00:04:56.120 --> 00:04:58.832
+We vary the starting position across rounds
+
+00:04:58.832 --> 00:05:02.545
+while keeping the walking direction and fault-injection line fixed.
+
+00:05:03.260 --> 00:05:05.810
+The robot walks toward the injection line,
+
+00:05:05.810 --> 00:05:08.960
+where an operator disables the selected actuator.
+
+00:05:19.720 --> 00:05:25.045
+Separate qualitative recordings illustrate gait changes under six single-joint failures,
+
+00:05:25.045 --> 00:05:27.320
+with healthy walking as a reference.
+
+00:05:27.560 --> 00:05:31.735
+C₂ SideRoots succeeds in 31 of 36 fault trials,
+
+00:05:31.735 --> 00:05:35.035
+compared with 29 of 36 for MLP.
+
+00:05:35.280 --> 00:05:40.418
+Mean final forward displacement is 2.57 meters for C₂ SideRoots
+
+00:05:40.418 --> 00:05:43.505
+and 2.38 meters for MLP.
+
+00:05:44.340 --> 00:05:46.090
+Thank you for watching.

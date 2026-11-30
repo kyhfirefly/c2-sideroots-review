@@ -1,0 +1,28 @@
+C2 SideRoots: media notes and credits
+
+Paper: current anonymous eight-page RAL_C2_SideRoot manuscript, 2026-11-30.
+Full video: delivery derivative of the approved 347.86-second paper-synchronized video, with the repaired default stereo AAC-LC audio track.
+Closed-loop response: retained 12-second derivative of the previous master at 263.20-275.20 s. The unchanged footage and narration occur at 264.82-276.82 s in the revised full video.
+Full-video captions and narration are preserved. The closed-loop delivery
+copy crops the top title and bottom narration subtitle band; experimental
+annotations, timing, panels and narration remain. A full-video WebVTT track
+is derived from the master's existing subtitles.
+Narration: locally synthesized with Kokoro-82M, af_heart. No music.
+
+Simulation and hardware demonstration clips retain their source frames
+and original playback speed. Experiments play at 1x. Replay labels in
+the master are preserved. Independent clips do not imply synchronized
+trials. Oracle-input double-failure simulation is distinct from
+estimated-input single-failure evaluation. Hardware demonstrations are
+separate qualitative recordings, not the formal trial statistics.
+A cable is visible in the hardware recordings.
+
+Application illustration credits in the full video (slide 2):
+Cvoellmy / Wikimedia Commons / CC BY-SA 4.0.
+Images resized and arranged side by side; these are application
+illustrations, not experimental results of this study.
+https://commons.wikimedia.org/wiki/File:AnymalX-robot-inspection-offshore.jpg
+https://commons.wikimedia.org/wiki/File:Anymal-robot-inspection-power-grid.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Author identities are omitted for double-anonymous review.
