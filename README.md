@@ -1,6 +1,6 @@
 # C2 SideRoots project page
 
-Version 7: a static, single-column anonymous research page.
+Version 8: a static, single-column anonymous research page.
 Upload this directory's contents to the root of a clean repository.
 index.html must sit beside styles.css, site.js, and assets/.
 GitHub Settings > Pages > Deploy from a branch > main > / (root).
@@ -8,7 +8,7 @@ No dependencies, package installation, server or build step is needed.
 Every deployed file is smaller than 8 MB for anonymous hosting.
 The full video is a 720p/30 fps derivative; approved source media are unchanged.
 
-The Paper link contains the supplied anonymous eight-page RAL_C2_SideRoot manuscript.
+The Paper link contains the current anonymous eight-page manuscript with the project website link.
 Code is marked Coming soon; this deployment contains no code download archive.
 Videos include the full video, RR calf closed-loop response, six
 single-failure and six unseen double-failure simulations, and six

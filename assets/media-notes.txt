@@ -1,6 +1,6 @@
 C2 SideRoots: media notes and credits
 
-Paper: current anonymous eight-page RAL_C2_SideRoot manuscript, 2026-11-30.
+Paper: current anonymous eight-page manuscript with the project website link, 2026-11-30.
 Full video: delivery derivative of the approved 347.86-second paper-synchronized video, with the repaired default stereo AAC-LC audio track.
 Closed-loop response: retained 12-second derivative of the previous master at 263.20-275.20 s. The unchanged footage and narration occur at 264.82-276.82 s in the revised full video.
 Full-video captions and narration are preserved. The closed-loop delivery
