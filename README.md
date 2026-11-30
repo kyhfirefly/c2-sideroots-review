@@ -10,7 +10,7 @@ The full video is a 720p/30 fps derivative; approved source media are unchanged.
 
 The Paper link contains the current anonymous eight-page manuscript.
 The complete anonymous project URL appears as plain text at the end of the introduction.
-The author byline is blank. Paper opens the anonymous service PDF viewer in the same tab.
+The author byline is blank. Paper opens a clean standalone 8-page reader (`paper.html`) with PDF download and no repository sidebar.
 Code is marked Coming soon; this deployment contains no code download archive.
 Videos include the full video, RR calf closed-loop response, six
 single-failure and six unseen double-failure simulations, and six
